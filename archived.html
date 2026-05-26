@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archived Chats — NexusChat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay"></div>
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="index.html" class="logo"><span class="logo-icon">◈</span> NexusChat</a></div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </aside>
+  <div class="main-content">
+    <header class="page-header">
+      <div class="flex items-center gap-3"><button class="mobile-menu-btn">☰</button><h2>Archived Chats</h2></div>
+    </header>
+    <div class="page-body">
+      <p class="text-muted mb-4" id="archived-count">Showing archived chats</p>
+      <div class="glass-card" id="archived-list"></div>
+    </div>
+  </div>
+  <script src="js/data/demo-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('sidebar-nav').innerHTML = App.getSidebarHTML('archived.html');
+    document.getElementById('archived-count').textContent = DemoData.chats.length + ' total chats · Showing archived';
+    document.getElementById('archived-list').innerHTML = DemoData.chats.filter((_,i) => i % 4 === 0).map(c => `
+      <div class="chat-item">
+        <div class="avatar" style="background:${c.color}">${c.initials}</div>
+        <div class="chat-item-content">
+          <div class="chat-item-header"><span class="chat-item-name">${c.name}</span><span class="chat-item-time">Archived</span></div>
+          <div class="chat-item-preview">${c.lastMessage.slice(0,60)}</div>
+        </div>
+        <button class="btn btn-sm btn-secondary">Unarchive</button>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

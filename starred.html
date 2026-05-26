@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starred Messages — NexusChat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay"></div>
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="index.html" class="logo"><span class="logo-icon">◈</span> NexusChat</a></div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </aside>
+  <div class="main-content">
+    <header class="page-header">
+      <div class="flex items-center gap-3"><button class="mobile-menu-btn">☰</button><h2>Starred Messages</h2></div>
+    </header>
+    <div class="page-body" id="starred-list"></div>
+  </div>
+  <script src="js/data/demo-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('sidebar-nav').innerHTML = App.getSidebarHTML('starred.html');
+    const starred = [];
+    DemoData.chats.forEach(c => {
+      c.messages.filter(m => m.pinned || Math.random() > 0.95).slice(0, 2).forEach(m => {
+        starred.push({ ...m, chatName: c.name });
+      });
+    });
+    document.getElementById('starred-list').innerHTML = starred.slice(0, 40).map(m => `
+      <div class="glass-card search-result-item mb-3">
+        <div class="text-sm text-muted mb-1">⭐ ${m.chatName} · ${m.time}</div>
+        <p>${m.text}</p>
+        <div class="flex gap-2 mt-2">
+          <button class="btn btn-sm btn-ghost">Go to chat</button>
+          <button class="btn btn-sm btn-ghost">Unstar</button>
+        </div>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

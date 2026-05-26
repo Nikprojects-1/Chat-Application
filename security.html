@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security & Privacy — NexusChat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay"></div>
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="index.html" class="logo"><span class="logo-icon">◈</span> NexusChat</a></div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </aside>
+  <div class="main-content">
+    <header class="page-header">
+      <div class="flex items-center gap-3"><button class="mobile-menu-btn">☰</button><h2>Security & Privacy</h2></div>
+    </header>
+    <div class="page-body">
+      <div class="glass-card security-card">
+        <div class="flex items-center gap-3 mb-3">
+          <span style="font-size:2rem">🔒</span>
+          <div><h3>End-to-End Encryption</h3><p class="text-muted text-sm">All messages are encrypted. Only you and recipients can read them.</p></div>
+        </div>
+        <span class="badge badge-success">Active</span>
+      </div>
+      <div class="grid grid-2 mt-4">
+        <div class="glass-card" style="padding:1.5rem">
+          <h3 class="mb-4">Privacy Settings</h3>
+          <div class="settings-row"><div class="settings-row-info"><h4>Read Receipts</h4></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+          <div class="settings-row"><div class="settings-row-info"><h4>Last Seen</h4></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+          <div class="settings-row"><div class="settings-row-info"><h4>Profile Photo</h4></div><select class="select" style="width:140px"><option>Everyone</option><option>Contacts</option><option>Nobody</option></select></div>
+        </div>
+        <div class="glass-card" style="padding:1.5rem">
+          <h3 class="mb-4">QR Login</h3>
+          <div class="qr-container" id="qr-code"></div>
+          <p class="text-center text-sm text-muted">Scan to login on another device</p>
+        </div>
+      </div>
+      <div class="glass-card mt-4" style="padding:1.5rem">
+        <h3 class="mb-4">Active Sessions</h3>
+        <table class="session-table">
+          <thead><tr><th>Device</th><th>Location</th><th>Last Active</th><th>Action</th></tr></thead>
+          <tbody id="sessions-table"></tbody>
+        </table>
+      </div>
+      <div class="glass-card mt-4" style="padding:1.5rem">
+        <h3 class="mb-4">Blocked Users</h3>
+        <div id="blocked-users"></div>
+      </div>
+      <div class="glass-card mt-4 secret-chat-badge" style="padding:1.5rem;display:block">
+        <h3>🔐 Secret Chats</h3>
+        <p class="text-sm text-muted mt-2">Self-destructing messages with enhanced encryption. UI demo only.</p>
+        <button class="btn btn-primary btn-sm mt-3">Start Secret Chat</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/data/demo-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('sidebar-nav').innerHTML = App.getSidebarHTML('security.html');
+    const sessions = [
+      { device: 'Windows PC · Chrome', location: 'Current session', active: 'Now', current: true },
+      { device: 'iPhone 15 · App', location: 'Mobile', active: '2 hours ago', current: false },
+      { device: 'MacBook · Safari', location: 'Desktop', active: '1 day ago', current: false },
+      { device: 'Android · App', location: 'Mobile', active: '3 days ago', current: false }
+    ];
+    document.getElementById('sessions-table').innerHTML = sessions.map(s => `
+      <tr><td>${s.device} ${s.current?'<span class="badge badge-success">Current</span>':''}</td><td>${s.location}</td><td>${s.active}</td>
+      <td>${s.current?'—':'<button class="btn btn-sm btn-ghost">Revoke</button>'}</td></tr>
+    `).join('');
+    document.getElementById('blocked-users').innerHTML = DemoData.users.slice(0, 3).map(u => `
+      <div class="flex items-center justify-between py-2"><div class="flex items-center gap-2">${App.renderAvatar(u,'avatar-sm')} ${u.name}</div>
+      <button class="btn btn-sm btn-secondary">Unblock</button></div>
+    `).join('');
+    const qr = document.getElementById('qr-code');
+    for (let i = 0; i < 64; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'qr-cell' + (Math.random() > 0.5 ? '' : ' white');
+      qr.appendChild(cell);
+    }
+  </script>
+</body>
+</html>

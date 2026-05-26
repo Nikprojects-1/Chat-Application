@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusChat — Premium Real-Time Messaging Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+
+  <nav class="landing-nav">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">◈</span>
+      NexusChat
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#stats">Stats</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="flex gap-2">
+      <a href="dashboard.html" class="btn btn-ghost">Sign In</a>
+      <a href="dashboard.html" class="btn btn-primary">Get Started</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content reveal">
+      <div class="hero-badge">✨ Next-Gen Messaging Platform</div>
+      <h1>Connect Instantly.<br>Communicate Brilliantly.</h1>
+      <p>Experience premium real-time chat with voice, video, analytics, and AI-powered productivity — built for teams and communities.</p>
+      <div class="hero-buttons">
+        <a href="dashboard.html" class="btn btn-primary btn-lg">Launch Dashboard</a>
+        <a href="chats.html" class="btn btn-secondary btn-lg">Open Messages</a>
+      </div>
+    </div>
+    <div class="hero-preview reveal">
+      <div class="floating-card" style="width:200px">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="avatar avatar-sm" style="background:#7C3AED">JD</div>
+          <strong class="text-sm">Jordan Dev</strong>
+        </div>
+        <p class="text-xs text-muted">Just pushed the latest updates!</p>
+      </div>
+      <div class="floating-card" style="width:180px">
+        <p class="text-xs">📊 +24% engagement this week</p>
+      </div>
+      <div class="chat-preview-window">
+        <div style="padding:1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.75rem">
+          <div class="avatar" style="background:#06B6D4">TC</div>
+          <div><strong>Team Channel</strong><div class="text-xs text-muted">12 members online</div></div>
+        </div>
+        <div style="padding:1rem;min-height:200px" id="landing-preview-msgs"></div>
+        <div style="padding:0.75rem;border-top:1px solid var(--border)">
+          <div style="background:var(--bg-secondary);border-radius:20px;padding:0.5rem 1rem;font-size:0.8125rem;color:var(--text-muted)">Type a message...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-grid reveal" id="stats">
+    <div class="glass-card stat-card"><div class="stat-value" id="stat-users">2.4M+</div><p class="text-muted">Active Users</p></div>
+    <div class="glass-card stat-card"><div class="stat-value">890M+</div><p class="text-muted">Messages Sent</p></div>
+    <div class="glass-card stat-card"><div class="stat-value">156K+</div><p class="text-muted">Chat Rooms</p></div>
+    <div class="glass-card stat-card"><div class="stat-value">99.9%</div><p class="text-muted">Uptime</p></div>
+  </section>
+
+  <section class="features-section reveal" id="features">
+    <h2 class="section-title">Everything You Need</h2>
+    <p class="section-subtitle">A complete communication suite with enterprise-grade features</p>
+    <div class="feature-grid" id="features-grid"></div>
+  </section>
+
+  <section class="testimonials-section reveal" id="testimonials">
+    <h2 class="section-title">Trusted by Teams Worldwide</h2>
+    <div class="feature-grid" id="testimonials-grid"></div>
+  </section>
+
+  <section style="padding:5rem 2rem;text-align:center" class="reveal">
+    <h2>Ready to Transform Your Communication?</h2>
+    <p class="text-muted mt-2 mb-4">Download the app or start chatting in your browser instantly.</p>
+    <div class="hero-buttons" style="justify-content:center">
+      <a href="dashboard.html" class="btn btn-primary btn-lg">Start Free</a>
+      <a href="contact.html" class="btn btn-secondary btn-lg">Contact Sales</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div><h4>NexusChat</h4><p class="text-sm text-muted">Premium real-time messaging for modern teams.</p></div>
+      <div><h4>Product</h4><ul><li><a href="dashboard.html">Dashboard</a></li><li><a href="rooms.html">Rooms</a></li><li><a href="analytics.html">Analytics</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="about.html">About</a></li><li><a href="security.html">Security</a></li><li><a href="settings.html">Settings</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <p class="text-center text-sm text-muted">© 2025 NexusChat Platform. Demo application.</p>
+  </footer>
+
+  <script src="js/data/demo-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('features-grid').innerHTML = DemoData.features.map(f => `
+      <div class="glass-card feature-card">
+        <div class="feature-icon">${f.icon}</div>
+        <h3>${f.title}</h3>
+        <p class="text-muted text-sm">${f.desc}</p>
+      </div>
+    `).join('');
+    document.getElementById('testimonials-grid').innerHTML = DemoData.testimonials.map(t => `
+      <div class="glass-card feature-card">
+        <p class="mb-4">"${t.text}"</p>
+        <strong class="text-sm">${t.author}</strong>
+        <p class="text-xs text-muted">${t.company}</p>
+      </div>
+    `).join('');
+    const preview = document.getElementById('landing-preview-msgs');
+    DemoData.chats[0].messages.slice(-5).forEach(m => {
+      preview.innerHTML += `<div style="margin-bottom:0.5rem;text-align:${m.sent?'right':'left'}">
+        <span style="display:inline-block;padding:0.375rem 0.75rem;background:${m.sent?'var(--primary)':'var(--bg-secondary)'};border-radius:12px;font-size:0.8125rem">${m.text.slice(0,40)}</span>
+      </div>`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Gallery — NexusChat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay"></div>
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="index.html" class="logo"><span class="logo-icon">◈</span> NexusChat</a></div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </aside>
+  <div class="main-content">
+    <header class="page-header">
+      <div class="flex items-center gap-3"><button class="mobile-menu-btn">☰</button><h2>Media Gallery</h2></div>
+    </header>
+    <div class="page-body">
+      <div class="search-filters mb-4">
+        <button class="filter-chip active" data-media="all">All</button>
+        <button class="filter-chip" data-media="image">Images</button>
+        <button class="filter-chip" data-media="video">Videos</button>
+        <button class="filter-chip" data-media="audio">Audio</button>
+        <button class="filter-chip" data-media="document">Documents</button>
+      </div>
+      <div class="media-grid" id="media-grid"></div>
+    </div>
+  </div>
+  <script src="js/data/demo-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('sidebar-nav').innerHTML = App.getSidebarHTML('media.html');
+    function render(type='all') {
+      let items = DemoData.media;
+      if (type !== 'all') items = items.filter(m => m.type === type);
+      document.getElementById('media-grid').innerHTML = items.map(m => `
+        <div class="media-item glass-card" onclick="App.showToast('Preview','Opening ${m.name}')">
+          <div class="media-placeholder ${m.type}">${m.type==='image'?'🖼️':m.type==='video'?'🎬':m.type==='audio'?'🎵':'📄'}</div>
+          <div class="media-item-overlay"><span class="text-sm">${m.name}</span></div>
+        </div>
+      `).join('');
+    }
+    render();
+    document.querySelectorAll('[data-media]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-media]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.media);
+      });
+    });
+  </script>
+</body>
+</html>

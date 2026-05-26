@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant — NexusChat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay"></div>
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="index.html" class="logo"><span class="logo-icon">◈</span> NexusChat</a></div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </aside>
+  <div class="main-content">
+    <header class="page-header">
+      <div class="flex items-center gap-3"><button class="mobile-menu-btn">☰</button><h2>AI Assistant</h2></div>
+      <span class="badge badge-accent">Beta</span>
+    </header>
+    <div class="page-body">
+      <div class="ai-chat-container glass-card">
+        <div class="panel-header"><h3>✨ Nexus AI — Productivity Assistant</h3></div>
+        <div class="ai-suggestions" id="ai-suggestions">
+          <button class="ai-suggestion-chip">Summarize my unread messages</button>
+          <button class="ai-suggestion-chip">Draft a meeting follow-up</button>
+          <button class="ai-suggestion-chip">Find files shared this week</button>
+          <button class="ai-suggestion-chip">Suggest smart replies</button>
+        </div>
+        <div class="chat-messages" id="ai-messages" style="flex:1;padding:1.5rem"></div>
+        <div class="chat-input-area">
+          <div class="chat-input-wrapper">
+            <textarea class="chat-input" id="ai-input" rows="1" placeholder="Ask Nexus AI anything..."></textarea>
+            <button class="send-btn" id="ai-send">➤</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-3 mt-4">
+        <div class="glass-card" style="padding:1.25rem"><h4>📝 Smart Compose</h4><p class="text-sm text-muted mt-2">AI-powered message drafting</p></div>
+        <div class="glass-card" style="padding:1.25rem"><h4>🔍 Smart Search</h4><p class="text-sm text-muted mt-2">Natural language queries</p></div>
+        <div class="glass-card" style="padding:1.25rem"><h4>📊 Insights</h4><p class="text-sm text-muted mt-2">Conversation analytics</p></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/data/demo-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('sidebar-nav').innerHTML = App.getSidebarHTML('ai-assistant.html');
+    const aiMsgs = [
+      { sent: false, text: 'Hello! I am Nexus AI. I can help you draft messages, summarize chats, and boost productivity. What would you like to do?' },
+      { sent: true, text: 'Summarize my team channel activity from today.' },
+      { sent: false, text: 'Based on 847 messages in Dev Squad Alpha today: main topics were deployment (32%), design review (24%), and bug fixes (18%). 12 action items were mentioned. Would you like a detailed breakdown?' }
+    ];
+    document.getElementById('ai-messages').innerHTML = aiMsgs.map(m => `
+      <div class="message ${m.sent?'sent':'received'} ai-message">
+        ${!m.sent?'<div class="avatar avatar-sm" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">AI</div>':''}
+        <div class="message-bubble">${m.text}</div>
+      </div>
+    `).join('');
+    document.querySelectorAll('.ai-suggestion-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.getElementById('ai-input').value = chip.textContent;
+      });
+    });
+    document.getElementById('ai-send').addEventListener('click', () => {
+      const input = document.getElementById('ai-input');
+      if (!input.value.trim()) return;
+      const container = document.getElementById('ai-messages');
+      container.innerHTML += `<div class="message sent"><div class="message-bubble">${App.escapeHtml(input.value)}</div></div>`;
+      input.value = '';
+      setTimeout(() => {
+        container.innerHTML += `<div class="message received ai-message"><div class="avatar avatar-sm" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">AI</div>
+        <div class="message-bubble">I understand your request. This is a frontend demo — in production, I would process that using advanced language models.</div></div>`;
+        container.scrollTop = container.scrollHeight;
+      }, 800);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — NexusChat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay"></div>
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="index.html" class="logo"><span class="logo-icon">◈</span> NexusChat</a></div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </aside>
+  <div class="main-content">
+    <header class="page-header">
+      <div class="flex items-center gap-3"><button class="mobile-menu-btn">☰</button><h2>Chat Analytics</h2></div>
+      <select class="select" style="width:auto"><option>This Week</option><option>This Month</option><option>This Year</option></select>
+    </header>
+    <div class="page-body">
+      <div class="analytics-stat-row" id="analytics-stats"></div>
+      <div class="analytics-grid">
+        <div class="glass-card chart-container">
+          <h3 class="mb-4">Weekly Messages</h3>
+          <div class="bar-chart" id="bar-chart"></div>
+        </div>
+        <div class="glass-card chart-container">
+          <h3 class="mb-4">User Growth</h3>
+          <div id="line-chart"></div>
+        </div>
+        <div class="glass-card chart-container" style="text-align:center">
+          <h3 class="mb-4">Room Distribution</h3>
+          <div class="pie-chart"></div>
+          <div class="flex gap-3 justify-center mt-4 flex-wrap">
+            <span class="badge badge-primary">Workspace 35%</span>
+            <span class="badge badge-accent">Community 28%</span>
+            <span class="badge badge-success">Gaming 18%</span>
+          </div>
+        </div>
+        <div class="glass-card chart-container">
+          <h3 class="mb-4">Engagement</h3>
+          <div style="display:flex;gap:2rem;align-items:center;justify-content:center;padding:2rem">
+            <div class="circular-progress" data-progress="78"><span>78%</span></div>
+            <div>
+              <p class="text-muted text-sm">Overall engagement rate</p>
+              <p class="text-sm mt-2">↑ 12% from last week</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card mt-4" style="padding:1.5rem">
+        <h3 class="mb-4">Top Active Rooms</h3>
+        <div id="top-rooms-list"></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/data/demo-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/analytics.js"></script>
+  <script>document.getElementById('sidebar-nav').innerHTML = App.getSidebarHTML('analytics.html');</script>
+</body>
+</html>

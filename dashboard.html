@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — NexusChat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo"><span class="logo-icon">◈</span> NexusChat</a>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+    <div class="sidebar-footer">
+      <a href="profile.html" class="user-mini">
+        <div class="avatar" style="background:#7C3AED">YO<span class="status-dot online"></span></div>
+        <div><strong class="text-sm">You</strong><div class="text-xs text-muted">Online</div></div>
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="page-header">
+      <div class="flex items-center gap-3">
+        <button class="mobile-menu-btn">☰</button>
+        <h2>Dashboard</h2>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="search-bar" style="width:280px">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="input" placeholder="Search (Ctrl+K)" id="dash-search">
+        </div>
+        <a href="notifications.html" class="btn btn-icon btn-ghost" style="position:relative">🔔<span class="nav-badge" style="position:absolute;top:0;right:0">24</span></a>
+      </div>
+    </header>
+
+    <div class="page-body">
+      <div class="quick-stats mb-4" id="dash-stats"></div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-main">
+          <div class="glass-card panel-card" style="flex:1">
+            <div class="panel-header">
+              <h3>Recent Chats</h3>
+              <a href="chats.html" class="btn btn-sm btn-ghost">View All</a>
+            </div>
+            <div class="chat-list" id="dash-chat-list" style="max-height:400px"></div>
+          </div>
+          <div class="widget-row">
+            <div class="glass-card panel-card">
+              <div class="panel-header"><h3>Activity Feed</h3></div>
+              <div class="panel-body activity-feed" id="activity-feed"></div>
+            </div>
+            <div class="glass-card panel-card">
+              <div class="panel-header"><h3>Group Rooms</h3></div>
+              <div class="panel-body" id="dash-rooms" style="max-height:280px;overflow-y:auto"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-sidebar-panel">
+          <div class="glass-card panel-card">
+            <div class="panel-header"><h3>Online Now</h3><span class="badge badge-success" id="online-count">0</span></div>
+            <div class="online-strip" id="online-users"></div>
+          </div>
+          <div class="glass-card panel-card">
+            <div class="panel-header"><h3>Notifications</h3></div>
+            <div id="notif-dropdown-list" style="max-height:250px;overflow-y:auto"></div>
+          </div>
+          <div class="glass-card panel-card">
+            <div class="panel-header"><h3>Shared Files</h3></div>
+            <div class="panel-body" id="dash-files"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="chats.html" class="fab" title="New Message">+</a>
+
+  <script src="js/data/demo-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/notifications.js"></script>
+  <script>
+    document.getElementById('sidebar-nav').innerHTML = App.getSidebarHTML('dashboard.html');
+
+    const stats = [
+      { label: 'Total Messages', value: '12,847', icon: '💬', color: 'purple' },
+      { label: 'Active Chats', value: DemoData.chats.length, icon: '📱', color: 'cyan' },
+      { label: 'Online Users', value: DemoData.users.filter(u => u.status === 'online').length, icon: '🟢', color: 'green' },
+      { label: 'Unread', value: DemoData.chats.reduce((s, c) => s + c.unread, 0), icon: '🔔', color: 'orange' }
+    ];
+    document.getElementById('dash-stats').innerHTML = stats.map(s => `
+      <div class="glass-card quick-stat"><div class="quick-stat-icon ${s.color}">${s.icon}</div>
+      <div><div class="quick-stat-value">${s.value}</div><div class="quick-stat-label">${s.label}</div></div></div>
+    `).join('');
+
+    document.getElementById('dash-chat-list').innerHTML = DemoData.chats.slice(0, 20).map(c => `
+      <a href="chats.html" class="chat-item" style="text-decoration:none;color:inherit">
+        <div class="avatar" style="background:${c.color}">${c.initials}${c.online?'<span class="status-dot online"></span>':''}</div>
+        <div class="chat-item-content"><div class="chat-item-header"><span class="chat-item-name">${c.name}</span><span class="chat-item-time">${c.lastTime}</span></div>
+        <div class="chat-item-preview">${c.lastMessage.slice(0,50)}</div></div>
+        ${c.unread?`<span class="unread-count">${c.unread}</span>`:''}
+      </a>
+    `).join('');
+
+    const online = DemoData.users.filter(u => u.status === 'online').slice(0, 12);
+    document.getElementById('online-count').textContent = online.length;
+    document.getElementById('online-users').innerHTML = online.map(u => `
+      <div class="online-user"><div class="avatar avatar-sm" style="background:${u.color}">${u.initials}<span class="status-dot online"></span></div><span>${u.name.split(' ')[0]}</span></div>
+    `).join('');
+
+    document.getElementById('activity-feed').innerHTML = DemoData.activityLog.slice(0, 12).map(a => `
+      <div class="activity-item"><div class="activity-icon" style="background:rgba(124,58,237,0.2)">${a.icon}</div>
+      <div><strong>${a.user}</strong> ${a.action} <em>${a.target}</em><div class="text-xs text-muted">${a.time}</div></div></div>
+    `).join('');
+
+    document.getElementById('dash-rooms').innerHTML = DemoData.rooms.slice(0, 8).map(r => `
+      <div class="room-card glass-card" style="padding:0.75rem;margin-bottom:0.5rem">
+        <div class="flex items-center gap-2"><div class="avatar avatar-sm" style="background:${r.color}">${r.initials}</div>
+        <div style="flex:1"><strong class="text-sm">${r.name}</strong><div class="text-xs text-muted">${r.online} online</div></div></div>
+      </div>
+    `).join('');
+
+    document.getElementById('dash-files').innerHTML = DemoData.media.slice(0, 6).map(m => `
+      <div class="flex items-center gap-2 mb-2"><span>${m.type==='image'?'🖼️':m.type==='video'?'🎬':m.type==='audio'?'🎵':'📄'}</span>
+      <div style="flex:1;min-width:0"><div class="text-sm truncate">${m.name}</div><div class="text-xs text-muted">${m.size}</div></div></div>
+    `).join('');
+
+    document.getElementById('dash-search')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') window.location.href = 'search.html';
+    });
+  </script>
+</body>
+</html>

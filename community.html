@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Feed — NexusChat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay"></div>
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="index.html" class="logo"><span class="logo-icon">◈</span> NexusChat</a></div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </aside>
+  <div class="main-content">
+    <header class="page-header">
+      <div class="flex items-center gap-3"><button class="mobile-menu-btn">☰</button><h2>Community Feed</h2></div>
+      <button class="btn btn-primary">+ Post</button>
+    </header>
+    <div class="page-body" style="max-width:700px;margin:0 auto" id="community-feed"></div>
+  </div>
+  <script src="js/data/demo-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('sidebar-nav').innerHTML = App.getSidebarHTML('community.html');
+    const posts = Array.from({length:25}, (_,i) => {
+      const u = DemoData.users[i % DemoData.users.length];
+      return { user: u, text: DemoData.chats[i % 5].messages[i % 10]?.text || 'Community update shared!', likes: Math.floor(Math.random()*200), comments: Math.floor(Math.random()*50), time: `${i+1}h ago` };
+    });
+    document.getElementById('community-feed').innerHTML = posts.map(p => `
+      <div class="glass-card feed-item">
+        <div class="feed-header">${App.renderAvatar(p.user,'avatar-sm')}
+        <div><strong>${p.user.name}</strong><div class="text-xs text-muted">${p.time}</div></div></div>
+        <p>${p.text}</p>
+        <div class="feed-actions">
+          <span class="feed-action">❤️ ${p.likes}</span>
+          <span class="feed-action">💬 ${p.comments}</span>
+          <span class="feed-action">↗️ Share</span>
+          <span class="feed-action">🔖 Save</span>
+        </div>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

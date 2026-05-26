@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Workspace — NexusChat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay"></div>
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="index.html" class="logo"><span class="logo-icon">◈</span> NexusChat</a></div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </aside>
+  <div class="main-content">
+    <header class="page-header">
+      <div class="flex items-center gap-3"><button class="mobile-menu-btn">☰</button><h2>Team Workspace</h2></div>
+      <span class="badge badge-primary">Pro</span>
+    </header>
+    <div class="page-body">
+      <div class="quick-stats mb-4">
+        <div class="glass-card quick-stat"><div class="quick-stat-icon purple">👥</div><div><div class="quick-stat-value">24</div><div class="quick-stat-label">Team Members</div></div></div>
+        <div class="glass-card quick-stat"><div class="quick-stat-icon cyan">📁</div><div><div class="quick-stat-value">8</div><div class="quick-stat-label">Channels</div></div></div>
+        <div class="glass-card quick-stat"><div class="quick-stat-icon green">✅</div><div><div class="quick-stat-value">47</div><div class="quick-stat-label">Tasks Done</div></div></div>
+        <div class="glass-card quick-stat"><div class="quick-stat-icon orange">📊</div><div><div class="quick-stat-value">92%</div><div class="quick-stat-label">Sprint Progress</div></div></div>
+      </div>
+      <div class="chat-layout" style="height:500px;margin:0;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border)">
+        <aside class="chat-sidebar" style="position:relative;transform:none">
+          <div class="panel-header"><h3>Channels</h3></div>
+          <div id="workspace-channels"></div>
+        </aside>
+        <main class="chat-main">
+          <header class="chat-header"><h3># general</h3><span class="badge badge-success">12 online</span></header>
+          <div class="chat-messages" id="workspace-msgs"></div>
+          <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+              <textarea class="chat-input" placeholder="Message #general"></textarea>
+              <button class="send-btn">➤</button>
+            </div>
+          </div>
+        </main>
+      </div>
+      <div class="grid grid-3 mt-4">
+        <div class="glass-card" style="padding:1rem"><h4>📌 Pinned</h4><p class="text-sm text-muted mt-2">Sprint review Friday 2PM</p></div>
+        <div class="glass-card" style="padding:1rem"><h4>📊 Poll</h4><div class="poll-card mt-2"><p class="text-sm">Release date?</p><div class="poll-option"><div class="poll-option-bar" style="width:65%"></div><span>May 30</span></div><div class="poll-option"><div class="poll-option-bar" style="width:35%"></div><span>June 6</span></div></div></div>
+        <div class="glass-card" style="padding:1rem"><h4>📅 Upcoming</h4><p class="text-sm text-muted mt-2">Standup · 9:00 AM</p></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/data/demo-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('sidebar-nav').innerHTML = App.getSidebarHTML('workspace.html');
+    const channels = ['general', 'random', 'dev-team', 'design', 'announcements', 'support', 'off-topic', 'releases'];
+    document.getElementById('workspace-channels').innerHTML = channels.map((c,i) => `
+      <div class="nav-link ${i===0?'active':''}" style="margin:0.25rem 0.75rem"># ${c}</div>
+    `).join('');
+    document.getElementById('workspace-msgs').innerHTML = DemoData.chats[2].messages.slice(-15).map(m => `
+      <div class="message ${m.sent?'sent':'received'}">
+        ${!m.sent?`<div class="avatar avatar-sm" style="background:${m.color}">${m.initials}</div>`:''}
+        <div><div class="message-bubble">${m.text}</div><div class="message-meta"><span>${m.userName||''} · ${m.time}</span></div></div>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

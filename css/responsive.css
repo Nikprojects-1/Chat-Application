@@ -1,0 +1,111 @@
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .dashboard-sidebar-panel { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .analytics-grid { grid-template-columns: 1fr; }
+  .quick-stats { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .widget-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 992px) {
+  :root { --sidebar-width: 0px; }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+  }
+
+  .sidebar.open { transform: translateX(0); }
+
+  .sidebar-overlay.active { display: block; }
+
+  .main-content { margin-left: 0; }
+
+  .mobile-menu-btn { display: block; }
+
+  .chat-layout { grid-template-columns: 1fr; }
+
+  .chat-sidebar {
+    position: fixed;
+    left: 0;
+    top: var(--header-height);
+    bottom: 0;
+    width: 100%;
+    max-width: 340px;
+    z-index: 150;
+    transform: translateX(-100%);
+    transition: transform var(--transition);
+  }
+
+  .chat-sidebar.open { transform: translateX(0); }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 6rem;
+  }
+
+  .hero-content { max-width: 100%; }
+  .hero p { margin-left: auto; margin-right: auto; }
+  .hero-buttons { justify-content: center; }
+
+  .hero-preview { margin-top: 3rem; width: 100%; }
+
+  .landing-nav .nav-links { display: none; }
+
+  .settings-layout { grid-template-columns: 1fr; }
+
+  .analytics-stat-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .page-body { padding: 1rem; }
+
+  .quick-stats { grid-template-columns: 1fr; }
+
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid { grid-template-columns: 1fr; }
+
+  .dashboard-sidebar-panel { grid-template-columns: 1fr; }
+
+  .message { max-width: 90%; }
+
+  .chat-preview-window { width: 100%; max-width: 340px; }
+
+  .floating-card { display: none; }
+
+  .feature-grid { grid-template-columns: 1fr; }
+
+  .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .media-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .video-grid { grid-template-columns: 1fr; }
+
+  .call-controls { flex-wrap: wrap; }
+
+  .fab { bottom: 1rem; right: 1rem; }
+
+  .toast { min-width: auto; max-width: calc(100vw - 2rem); }
+
+  .analytics-stat-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .page-header { padding: 0 1rem; }
+
+  .btn-lg { padding: 0.75rem 1.25rem; font-size: 0.875rem; }
+
+  .contacts-grid { grid-template-columns: 1fr; }
+
+  .incoming-call-popup {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    min-width: auto;
+  }
+}
